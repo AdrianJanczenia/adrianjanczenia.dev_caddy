@@ -19,5 +19,3 @@ The configuration also handles client addresses for the admin login limit. It ac
 - [`Caddyfile`](Caddyfile) defines the routes, response headers, proxy trust, and access logging.
 - [`Dockerfile`](Dockerfile) packages that configuration with Caddy.
 - [GitHub Actions](.github/workflows/) validate the configuration and publish a Docker image when a release is created.
-
-The production Docker Compose configuration lives in the companion `adrianjanczenia.dev_tools` repository.
