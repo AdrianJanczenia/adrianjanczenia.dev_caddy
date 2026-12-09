@@ -10,7 +10,7 @@ For login rate limiting, set `NETBIRD_PROXY_CIDRS` to the source IP or narrow CI
 - Adds `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, and `Strict-Transport-Security: max-age=31536000`. It supplies `Referrer-Policy: strict-origin-when-cross-origin` only if the upstream did not set one.
 - Sets `Cache-Control: public, max-age=300` for the static extensions matched in the `Caddyfile`, including locally hosted WOFF2 fonts. The short lifetime supports updates to assets that keep the same URL.
 - Keeps the admin service's `Cache-Control: no-store` on pages and API responses, while allowing its versioned static assets to use their short private cache. Sets `Referrer-Policy: no-referrer` on the admin path.
-- Rotates access logs at midnight and noon according to the container clock, or when they reach 10 MB. It keeps at most 50 rolled files and removes them at the next rotation once they are older than six days. With twice-daily rotation and cleanup, this limits individual log entries to about seven days while Caddy is running. The log filter replaces the `token` query parameter value and omits the `Referer` request header.
+- Rotates access logs at midnight and noon according to the container clock, or when they reach 10 MB. It keeps at most 50 rolled files and removes them at the next rotation once they are older than six days. With twice-daily rotation and cleanup, this limits individual log entries to about seven days while Caddy is running. The log filter replaces the `token` query parameter value and omits the `Referer` request header. The current production Compose file does not mount `/var/log/caddy`, so these files are lost when its container is replaced.
 
 ## Run and verify
 
